@@ -2,7 +2,7 @@
 
 ![安魂曲随面捕转头，近景与全身同步实录](media/hero.gif)
 
-**[下载 VTube Studio 模型 ↓](https://github.com/wu-tian807/requiem-live2d/releases/latest/download/Requiem-VTS.zip)**　·　**[在线试玩 ↗](https://wu-tian807.github.io/requiem-live2d/)**　·　[看完整面捕实录](media/tracking.mp4)　·　[使用条款](MODEL-TERMS.md)
+**[下载 MOC3 运行包 ↓](https://github.com/wu-tian807/requiem-live2d/releases/latest/download/Requiem-VTS.zip)**　·　[快捷键速查图](https://github.com/wu-tian807/requiem-live2d/releases/latest/download/Requiem-Hotkeys.png)　·　**[在线试玩 ↗](https://wu-tian807.github.io/requiem-live2d/)**　·　[看完整面捕实录](media/tracking.mp4)　·　[使用条款](MODEL-TERMS.md)
 
 试试先按 **G + 5** 举锅，再按 **G + H** 敲屏。敲完她还会举着锅，想再来一下就再按一次。
 
