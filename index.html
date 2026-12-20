@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>
+    安魂曲 Requiem · 在线试玩与 VTube Studio 模型下载</title
+  ><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="./icon.png" /><meta
+    name="description"
+    content="安魂曲 Requiem 免费 Live2D 公皮。在线试玩 16 种表情、5 个手势和 3 个动作，下载 VTube Studio 模型。"
+  />
+  <script type="importmap">
+    { "imports": { "three": "./runtime/three.module.js" } }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f9f7f4;
+      color: #31232b;
+      font:
+        14px system-ui,
+        "Microsoft Yahei",
+        sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(344px, 33%);
+      min-height: 100svh;
+    }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      background: radial-gradient(
+        ellipse at 50% 42%,
+        #fffaf4,
+        #f4dbdf 78%,
+        #edccd5
+      );
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .stage:before {
+      content: "";
+      width: min(73%, 68vh);
+      aspect-ratio: 1;
+      border-radius: 100%;
+      position: absolute;
+      border: 1px solid #fff9;
+      box-shadow:
+        0 0 0 22px #ffffff33,
+        0 0 0 23px #fff7;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    aside {
+      padding: clamp(20px, 3vw, 54px);
+      align-self: center;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      gap: 13px;
+    }
+    h1 {
+      font: 700 36px serif;
+      letter-spacing: 3px;
+      margin: 0;
+    }
+    small {
+      font: bold 11px Georgia;
+      letter-spacing: 3px;
+      color: #a3324a;
+    }
+    p,
+    summary {
+      color: #805e68;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    h2 {
+      font-size: 14px;
+      margin: 19px 0 10px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      background: #fffefa;
+      color: inherit;
+      border: 1px solid #e5d9d6;
+      border-radius: 9px;
+      padding: 9px 12px;
+    }
+    button:hover {
+      border-color: #a5334f;
+    }
+    button[aria-pressed="true"],
+    button.primary {
+      background: #97263f;
+      color: white;
+      border-color: #97263f;
+    }
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    label {
+      display: grid;
+      grid-template-columns: 50px 1fr 34px;
+      gap: 10px;
+      margin: 10px 0;
+      align-items: center;
+    }
+    input {
+      width: 100%;
+      accent-color: #97263f;
+    }
+    output {
+      text-align: right;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      letter-spacing: 2px;
+      font-size: 12px;
+      pointer-events: none;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      margin-top: 16px;
+    }
+    pre {
+      white-space: pre-wrap;
+      max-height: 130px;
+      overflow: auto;
+    }
+    footer {
+      margin-top: 20px;
+    }
+    #status {
+      position: absolute;
+      bottom: 12px;
+      pointer-events: none;
+    }
+    @media (max-width: 760px) {
+      main {
+        display: block;
+      }
+      .stage {
+        height: 50svh;
+        z-index: 1;
+      }
+      aside {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      button {
+        padding: 8px 10px;
+      }
+      .badge {
+        top: 12px;
+        left: 12px;
+        font-size: 10px;
+      }
+      p {
+        margin: 7px 0;
+      }
+    }
+    a {
+      color: #92263f;
+      text-underline-offset: 3px;
+    }
+    nav {
+      margin: 12px 0 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 13px;
+    }
+    nav a:first-child {
+      background: #32202a;
+      color: white;
+      text-decoration: none;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+    #poster {
+      position: absolute;
+      width: min(75%, 52vh);
+      pointer-events: none;
+    }
+    #status {
+      background: #fffaf3e6;
+      padding: 8px 14px;
+      border-radius: 20px;
+      max-width: 90%;
+      font-size: 13px;
+    }
+    #info {
+      font-size: 12px;
+      color: #795861;
+      margin: 15px 0 0;
+    }
+    #info a {
+      display: inline-block;
+    }
+    button[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 1px #96233e;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    #hot {
+      color: #952d47;
+    }
+  </style>
+  <main>
+    <div class="stage">
+      <img id="poster" src="./icon.png" alt="安魂曲" /><canvas
+        aria-label="拖动控制安魂曲的转头和俯仰"
+      ></canvas>
+      <div class="badge">✦　REQUIEM　/　01</div>
+      <div role="status" id="status">正在载入安魂曲…</div>
+    </div>
+    <aside>
+      <header>
+        <h1>安魂曲</h1>
+        <small>REQUIEM</small>
+      </header>
+      <nav>
+        <a
+          href="https://github.com/wu-tian807/requiem-live2d/releases/latest/download/Requiem-VTS.zip"
+          >下载 MOC3 运行包 ↓</a
+        ><a
+          href="https://github.com/wu-tian807/requiem-live2d/releases/latest/download/Requiem-Hotkeys.png"
+          >快捷键图</a
+        ><a
+          href="https://github.com/wu-tian807/requiem-live2d#导入-vtube-studio"
+          >导入</a
+        >
+      </nav>
+      <p>
+        在画面上移动鼠标或拖动手指，试试让她转头。<br />点「举锅」再点「锅底敲屏」，试试连击。
+      </p>
+      <div class="group" id="actions"></div>
+      <h2>表情与手势</h2>
+      <div class="group" id="faces"></div>
+      <details>
+        <summary>更多表情与手势</summary>
+        <div class="group" id="more"></div>
+      </details>
+      <h2>面捕信号</h2>
+      <div id="sliders"></div>
+      <footer class="group" id="toggles"></footer>
+      <p id="info">
+        个人直播、投稿和收益请署名。<a
+          href="https://github.com/wu-tian807/requiem-live2d/blob/main/MODEL-TERMS.md"
+          >模型使用条款</a
+        ><br /><a href="https://github.com/wu-tian807/requiem-live2d"
+          >作品主页</a
+        >　·　<a href="https://github.com/wu-tian807/AstraLayering"
+          >AstraLayering 预览</a
+        >　·　<a href="./credits.html">代码许可</a>
+      </p>
+    </aside>
+  </main>
+  <script type="module" src="./player.js"></script>
+</html>
