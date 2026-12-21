@@ -9,7 +9,7 @@ const $ = (id) => document.getElementById(id),
 
 import { unzipSync, strFromU8 } from "./runtime/fflate.js";
 async function load() {
-  const res = await fetch("./preview-v2.zip");
+  const res = await fetch("./preview-v3.zip");
   if (!res.ok) throw Error("HTTP " + res.status);
   const reader = res.body.getReader();
   const total = Number(res.headers.get("content-length"));
